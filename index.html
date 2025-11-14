@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Culinary Silk Route: A Pakistani Food Timeline</title>
+    <style>
+        /* --- 1. Updated Fonts & 2. Refined Color Palette --- */
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Poppins:wght@400;600&display=swap');
+
+        :root {
+            --primary-green: #00402E;
+            --light-text: #FFFFFF;
+            --dark-text: #4A4A4A;
+            --accent-gold: #DAA520;
+            --bg-light: #F0F2F5;
+            --font-heading: 'Lora', serif;
+            --font-body: 'Poppins', sans-serif;
+
+            /* Dark Mode Palette */
+            --dark-bg: #1e1e1e;
+            --dark-card-bg: #2d2d2d;
+            --dark-text-color: #f1f1f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Shift body content down so it doesn't hide behind the fixed navbar */
+        body {
+            padding-top: 55px;
+            /* Adjust this value if navbar height changes */
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--dark-text);
+            line-height: 1.8;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+            /* UPDATED: Added padding for small screens */
+        }
+
+        /* --- Fixed Navigation Bar Styles --- */
+        #main-nav {
+            background-color: var(--primary-green);
+            color: var(--light-text);
+            position: fixed;
+            /* Makes it stick to the top */
+            top: 0;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            /* Keeps it above everything else */
+        }
+
+        .nav-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--accent-gold);
+        }
+
+        .nav-links-mobile a {
+            color: var(--light-text);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            transition: opacity 0.3s, color 0.3s;
+        }
+
+        .nav-links-mobile a:hover {
+            opacity: 1;
+            color: var(--accent-gold);
+        }
+
+        /* Hamburger Button */
+        .hamburger-toggle {
+            display: none;
+            /* Hide by default on desktop */
+            background: none;
+            border: none;
+            color: var(--light-text);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+        /* Initial state of the mobile links (hidden) */
+        .nav-links-mobile {
+            display: flex;
+            transition: max-height 0.4s ease-out, opacity 0.4s;
+        }
+
+        #dark-mode-toggle {
+            background: none;
+            border: none;
+            color: var(--light-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-right: 15px;
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        /* --- 3. Modern Header --- */
+        header {
+            background-color: var(--primary-green);
+            color: var(--light-text);
+            text-align: center;
+            padding: 4rem 1.5rem;
+            border-bottom: 8px solid var(--accent-gold);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        header h1 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        /* --- Statistics Section Styles --- */
+        .stats-section {
+            background-color: var(--light-text);
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 1px solid #E0E0E0;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            /* UPDATED: Increased gap on mobile for better separation */
+        }
+
+        .stat-card {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: var(--bg-light);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--dark-text);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        /* --- Timeline Base --- */
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 18px;
+            height: 100%;
+            width: 4px;
+            background: #d8dce2;
+            border-radius: 2px;
+        }
+
+        /* --- 1. For the .timeline-event CSS selector (Hidden State) --- */
+        .timeline-event {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 55px;
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        /* --- 2. For the .timeline-event.is-visible CSS selector (Visible State) --- */
+        .timeline-event.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* --- 5. Timeline Markers --- */
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-light);
+            border: 4px solid var(--accent-gold);
+            z-index: 1;
+            /* NEW: Subtle glow for better focus */
+            box-shadow: 0 0 0 4px var(--bg-light);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+        }
+
+        .timeline-event:hover .timeline-marker {
+            transform: scale(1.15);
+        }
+
+        /* --- 4. Card Styling --- */
+        .event-content {
+            background: var(--light-text);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(74, 74, 74, 0.07);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+        }
+
+        .timeline-event:hover .event-content {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(74, 74, 74, 0.12);
+        }
+
+        .event-date {
+            font-weight: 600;
+            color: var(--primary-green);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .event-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-green);
+            transition: color 0.3s;
+        }
+
+        /* --- 6. Image Styling (UPDATED) --- */
+        .event-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            background-color: #eee;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            /* NEW: Add transition for hover effect */
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* NEW: Image Zoom on Card Hover */
+        .timeline-event:hover .event-img {
+            transform: scale(1.03); /* Thoda sa zoom */
+        }
+
+        .event-description {
+            font-size: 1.05rem;
+        }
+
+        /* --- Event Action Button Styles --- */
+        .event-actions {
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: var(--primary-green);
+            color: var(--light-text);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, transform 0.2s, color 0.3s;
+        }
+
+        .explore-btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-green);
+            transform: translateY(-2px);
+        }
+
+        /* --- Dark Mode Overrides --- */
+        body.dark-mode #dark-mode-toggle {
+            color: #FFD700;
+            /* Gold color for toggle in dark mode */
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--dark-text-color);
+        }
+
+        body.dark-mode header,
+        body.dark-mode footer {
+            background-color: #0d0d0d;
+            border-bottom-color: var(--accent-gold);
+        }
+
+        body.dark-mode .stats-section {
+            background-color: #1a1a1a;
+            border-bottom-color: #333;
+        }
+
+        body.dark-mode .event-content,
+        body.dark-mode .stat-card {
+            background-color: var(--dark-card-bg);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .event-title,
+        body.dark-mode .stat-label {
+            color: var(--dark-text-color);
+        }
+
+        body.dark-mode .event-date {
+            color: var(--accent-gold);
+        }
+
+        body.dark-mode .explore-btn {
+            background-color: var(--accent-gold);
+            color: var(--dark-bg);
+        }
+
+        body.dark-mode .explore-btn:hover {
+            background-color: var(--light-text);
+            color: var(--dark-bg);
+        }
+
+        body.dark-mode .timeline-marker {
+            background: var(--dark-card-bg);
+            /* NEW: Dark mode glow adjustment */
+            box-shadow: 0 0 0 4px var(--dark-bg);
+        }
+
+        /* --- Media Queries --- */
+        @media (min-width: 768px) {
+            .stats-grid {
+                flex-direction: row;
+                justify-content: space-around;
+                gap: 20px; /* Reduced gap for desktop */
+            }
+
+            .nav-container {
+                /* On desktop, align brand and links better */
+                justify-content: space-around;
+            }
+
+            .nav-links-mobile a {
+                /* Remove vertical padding/border from mobile styles */
+                margin: 0 20px;
+                padding: 0;
+                border-top: none;
+            }
+        }
+
+        /* --- 8. Desktop Layout --- */
+        @media (min-width: 992px) {
+            header h1 {
+                font-size: 4.5rem;
+            }
+
+            .timeline {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+
+            .timeline::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .timeline-event {
+                width: 50%;
+                margin-bottom: 80px;
+                padding-left: 0;
+            }
+
+            .timeline-event:nth-child(odd) {
+                left: 0;
+                padding-right: 60px;
+                text-align: right;
+            }
+
+            .timeline-event:nth-child(even) {
+                left: 50%;
+                padding-left: 60px;
+            }
+
+            .timeline-marker {
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .timeline-event:nth-child(odd) .timeline-marker {
+                left: auto;
+                right: -18px;
+            }
+
+            .timeline-event:nth-child(even) .timeline-marker {
+                left: -18px;
+            }
+
+            .timeline-event:hover .timeline-marker {
+                transform: translateY(-50%) scale(1.15);
+            }
+
+            .event-content::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 0;
+                height: 0;
+                border-style: solid;
+            }
+
+            /* Arrow for odd events (pointing right) */
+            .timeline-event:nth-child(odd) .event-content::before {
+                left: 100%;
+                border-width: 18px 0 18px 18px;
+                border-color: transparent transparent transparent var(--light-text);
+            }
+
+            /* Arrow for even events (pointing left) */
+            .timeline-event:nth-child(even) .event-content::before {
+                left: -18px;
+                border-width: 18px 18px 18px 0;
+                border-color: transparent var(--light-text) transparent transparent;
+            }
+
+            /* Dark Mode Desktop Arrows */
+            body.dark-mode .timeline-event:nth-child(odd) .event-content::before {
+                border-color: transparent transparent transparent var(--dark-card-bg);
+            }
+
+            body.dark-mode .timeline-event:nth-child(even) .event-content::before {
+                border-color: transparent var(--dark-card-bg) transparent transparent;
+            }
+
+        }
+
+        /* --- 7. Footer Styling --- */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+            background-color: var(--primary-green);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+        }
+
+        /* --- Mobile Media Query for Hamburger (UPDATED MOBILE STYLES) --- */
+        @media (max-width: 991px) {
+            
+            /* NEW: Adjust Main Header for Mobile */
+            header h1 {
+                font-size: 2.5rem; /* Desktop: 3rem, Mobile: 2.5rem */
+            }
+            
+            /* NEW: Adjust Timeline Event Title for Mobile */
+            .event-title {
+                font-size: 1.6rem; /* Desktop: 2rem, Mobile: 1.6rem */
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+                flex-direction: row;
+                /* Keep brand and toggles side-by-side */
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .hamburger-toggle {
+                display: block;
+                /* Show button on mobile */
+            }
+
+            .nav-links-mobile {
+                /* Hide menu by default, take full width */
+                max-height: 0;
+                overflow: hidden;
+                flex-direction: column;
+                /* Stack links vertically */
+                width: 100%;
+                opacity: 0;
+            }
+
+            .nav-links-mobile.is-open {
+                max-height: 300px;
+                /* Max height to allow expansion */
+                opacity: 1;
+                padding-top: 10px;
+            }
+
+            .nav-links-mobile a {
+                margin: 0 0 10px 0;
+                /* Vertical spacing for links */
+                padding: 10px 0;
+                text-align: center;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        }
+        
+        /* NEW: Extra Small Screen Adjustments (e.g., width < 480px) */
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .event-title {
+                font-size: 1.4rem;
+            }
+            .event-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="main-nav">
+        <div class="nav-container">
+            <!-- <a href="#" class="nav-brand">Culinary Route</a> -->
+             <img src="Culinary_Route-removebg-preview.png" alt="Company Logo" style="width:100px; height:auto;">
+            <div>
+                <button id="dark-mode-toggle" aria-label="Toggle Dark Mode">🌙</button>
+                <button class="hamburger-toggle" aria-label="Toggle navigation">&#9776;</button>
+            </div>
+            <div class="nav-links-mobile">
+                <a href="#top">Home</a>
+                <a href="#mughal">Mughal Era</a>
+                <a href="#streetfood">Street Food</a>
+                <a href="#desserts">Sweets</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="top">
+        <h1>The Culinary Silk Route</h1>
+        <p>A Pakistani Food Timeline</p>
+    </header>
+
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-card">
+                <span class="stat-number" data-target="6000">0</span>+
+                <p class="stat-label">Years of Culinary History</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="7">0</span>+
+                <p class="stat-label">Major Cultural Influences</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="4">0</span>
+                <p class="stat-label">Timeline Eras Covered</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="timeline">
+
+            <div class="timeline-event">
+                <div class="timeline-marker"></div>
+                <div class="event-content">
+                    <p class="event-date">c. 2500-1900 BCE</p>
+                    <h2 class="event-title">Indus Valley Civilization</h2>
+                    <img src="indus_pottery.jpg" alt="Ancient pottery from the Indus Valley Civilization"
+                        class="event-img">
+                    <p class="event-description">
+                        The earliest inhabitants cultivated wheat, barley, and legumes. Evidence of tandoor-like clay
+                        ovens suggests that
+                        flatbreads, similar to modern <strong>roti</strong>, and dishes like <strong>barley
+                            soup</strong> were staples. Domestication of cattle and
+                        chicken provided dairy and meat.
+                    </p>
+                    <div class="event-actions">
+                        <a href="https://en.wikipedia.org/wiki/Pakistani_cuisine" target="_blank" class="explore-btn">
+                            Explore Dishes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-event">
+                <div class="timeline-marker"></div>
+                <div class="event-content">
+                    <p class="event-date">c. 500-300 BCE</p>
+                    <h2 class="event-title">Persian & Greek Influence</h2>
+                    <img src="persian_kebab.jpg" alt="Juicy and spiced Seekh Kebabs on a platter" class="event-img">
+                    <p class="event-description">
+                        The Achaemenid (Persian) Empire introduced sophisticated grilling techniques, leading to the
+                        origin of <strong>kebabs</strong> and spiced meatballs known as <strong>kofta</strong>. The use
+                        of leavened bread like <strong>naan</strong>, yogurt, and saffron in savory dishes became more
+                        prominent.
+                    </p>
+                    <div class="event-actions">
+                        <a href="https://en.wikipedia.org/wiki/Pakistani_cuisine" target="_blank" class="explore-btn">
+                            Explore Dishes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-event">
+                <div class="timeline-marker"></div>
+                <div class="event-content">
+                    <p class="event-date">c. 711 CE</p>
+                    <h2 class="event-title">Arrival of Arab Influence</h2>
+                    <img src="arab_haleem.jpg" alt="A rich bowl of Haleem garnished with herbs" class="event-img">
+                    <p class="event-description">
+                        Arab traders brought new spices, dates, and culinary traditions. This era introduced slow-cooked
+                        meat and grain dishes
+                        like <strong>Haleem</strong> and sweet rice puddings such as <strong>Firni</strong>, influencing
+                        both savory and sweet courses.
+                    </p>
+                    <div class="event-actions">
+                        <a href="https://en.wikipedia.org/wiki/Pakistani_cuisine" target="_blank" class="explore-btn">
+                            Explore Dishes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-event" id="mughal">
+                <div class="timeline-marker"></div>
+                <div class="event-content">
+                    <p class="event-date">1526-1857</p>
+                    <h2 class="event-title">The Mughal Empire</h2>
+                    <img src="mughal_biryani.jpg" alt="A grand platter of authentic Chicken Biryani" class="event-img">
+                    <p class="event-description">
+                        The golden age of culinary arts. The Mughals perfected dishes like <strong>Biryani</strong>,
+                        <strong>Pulao</strong>, and <strong>Korma</strong>. Rich, slow-cooked stews like
+                        <strong>Nihari</strong> and decadent desserts like <strong>Shahi Tukda</strong> were born from
+                        the opulent royal kitchens.
+                    </p>
+                    <div class="event-actions">
+                        <a href="https://en.wikipedia.org/wiki/Pakistani_cuisine" target="_blank" class="explore-btn">
+                            Explore Dishes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-event">
+                <div class="timeline-marker"></div>
+                <div class="event-content">
+                    <p class="event-date">1857-1947</p>
+                    <h2 class="event-title">The British Colonial Period</h2>
+                    <img src="british_tea.jpg" alt="A cup of traditional Pakistani chai with samosas" class="event-img">
+                    <p class="event-description">
+                        The British introduced <strong>chai</strong> as a widespread beverage. Baking traditions led to
+                        the popularity of cakes
+                        and biscuits. Fusion dishes like minced meat <strong>cutlets</strong> and baked puddings with
+                        <strong>custard</strong> also found a place in the local cuisine.
+                    </p>
+                    <div class="event-actions">
+                        <a href="https://en.wikipedia.org/wiki/Pakistani_cuisine" target="_blank" class="explore-btn">
+                            Explore Dishes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-event">
+                <div class="timeline-marker"></div>
+                <div class="event-content">
+                    <p class="event-date">1947-Present</p>
+                    <h2 class="event-title">Modern & Global Pakistan</h2>
+                    <img src="modern_food.jpg" alt="Freshly made Peshawari Chapli Kebabs" class="event-img">
+                    <p class="event-description">
+                        Regional cuisines flourished, bringing forward iconic dishes like Pashtun <strong>Chapli
+                            Kebab</strong>, Balochi <strong>Sajji</strong>, and Punjabi <strong>Karahi</strong>. Today,
+                        Pakistani food is a vibrant mix of tradition and modernity, with a thriving global fusion and
+                        street food scene.
+                    </p>
+                    <div class="event-actions">
+                        <a href="https://en.wikipedia.org/wiki/Pakistani_cuisine" target="_blank" class="explore-btn">
+                            Explore Dishes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-event" id="streetfood">
+                <div class="timeline-marker"></div>
+                <div class="event-content">
+                    <p class="event-date">2000s-Present</p>
+                    <h2 class="event-title">Street Food Phenomenon</h2>
+                    <img src="street_food.jpg" alt="Vibrant Pakistani street food scene" class="event-img">
+                    <p class="event-description">
+                        The rise of street food culture has brought a dynamic and accessible culinary experience to the
+                        forefront. From spicy chaat and golgappay to sizzling seekh kebabs and bun kebabs, street food
+                        offers a diverse range of flavors that are integral to daily life and celebrations across
+                        Pakistan.
+                    </p>
+                    <div class="event-actions">
+                        <a href="https://en.wikipedia.org/wiki/Pakistani_cuisine" target="_blank" class="explore-btn">
+                            Explore Dishes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-event" id="desserts">
+                <div class="timeline-marker"></div>
+                <div class="event-content">
+                    <p class="event-date">Timeless Tradition</p>
+                    <h2 class="event-title">Decadent Pakistani Desserts</h2>
+                    <img src="desserts.jpg" alt="Assortment of traditional Pakistani sweets" class="event-img">
+                    <p class="event-description">
+                        Pakistani cuisine boasts a rich array of desserts, reflecting centuries of culinary evolution.
+                        From the creamy delight of <strong>kulfi</strong> and the syrupy goodness of <strong>gulab
+                            jamun</strong> to the intricate layers
+                        of <strong>sheer khurma</strong> and the refreshing <strong>falooda</strong>, these sweets are a
+                        cherished part of every meal and
+                        festivity.
+                    </p>
+                    <div class="event-actions">
+                        <a href="https://en.wikipedia.org/wiki/Pakistani_cuisine" target="_blank" class="explore-btn">
+                            Explore Dishes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 The Culinary Silk Route. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Hamburger Menu Toggle ---
+            const hamburger = document.querySelector('.hamburger-toggle');
+            const navLinks = document.querySelector('.nav-links-mobile');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('is-open');
+            });
+
+            // Close menu when a link is clicked
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('is-open')) {
+                        navLinks.classList.remove('is-open');
+                    }
+                });
+            });
+
+            // --- Dark Mode Logic with Persistence ---
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const body = document.body;
+
+            // Check if Dark Mode preference is stored on load
+            const isDarkMode = localStorage.getItem('darkMode') === 'enabled';
+            if (isDarkMode) {
+                body.classList.add('dark-mode');
+                darkModeToggle.innerText = '☀️'; // Change icon to Sun
+            } else {
+                darkModeToggle.innerText = '🌙'; // Change icon to Moon
+            }
+
+            darkModeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+
+                // Save preference in browser storage
+                if (body.classList.contains('dark-mode')) {
+                    localStorage.setItem('darkMode', 'enabled');
+                    darkModeToggle.innerText = '☀️';
+                } else {
+                    localStorage.setItem('darkMode', 'disabled');
+                    darkModeToggle.innerText = '🌙';
+                }
+            });
+
+            // --- Animated Counter Logic (using Intersection Observer) ---
+            const statCards = document.querySelectorAll('.stat-card');
+
+            const countObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statNumber = entry.target.querySelector('.stat-number');
+                        const target = +statNumber.getAttribute('data-target');
+                        let current = 0;
+
+                        const updateCount = () => {
+                            const increment = target / 60; // Smooth speed
+                            if (current < target) {
+                                current += increment;
+                                // Handle plus sign for the first two stats
+                                const suffix = statNumber.nextSibling ? statNumber.nextSibling.textContent : '';
+                                statNumber.innerText = Math.ceil(current);
+                                requestAnimationFrame(updateCount);
+                            } else {
+                                statNumber.innerText = target;
+                            }
+                        };
+                        updateCount();
+                        countObserver.unobserve(entry.target); // Stop observing once counted
+                    }
+                });
+            }, {
+                threshold: 0.8 // Trigger when most of the card is visible
+            });
+
+            statCards.forEach(card => {
+                countObserver.observe(card);
+            });
+
+
+            // --- Timeline Scroll Animation (using Intersection Observer) ---
+            const timelineEvents = document.querySelectorAll('.timeline-event');
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, {
+                threshold: 0.2 // Trigger when 20% of the element is visible
+            });
+
+            timelineEvents.forEach(event => {
+                observer.observe(event);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
